@@ -18,7 +18,8 @@ const NewAnalysis = () => {
       .get("/campaigns")
       .then((r) => {
         setCampaigns(r.data);
-        setSelected(new Set(r.data.map((c) => c.id)));
+        // Start empty so "Select all" reads naturally; user picks scope explicitly.
+        setSelected(new Set());
       })
       .catch(() => toast.error("Failed to load campaigns"))
       .finally(() => setLoading(false));

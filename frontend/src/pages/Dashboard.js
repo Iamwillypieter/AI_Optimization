@@ -129,8 +129,8 @@ const Dashboard = () => {
                 <h3 className="font-display font-bold">Spend vs Revenue by Platform</h3>
                 <span className="text-xs text-[#8B8B93] font-mono">USD</span>
               </div>
-              <div className="h-[280px]">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-[280px] min-h-[280px] min-w-[200px]">
+                <ResponsiveContainer width="100%" height="100%" minWidth={200} minHeight={240}>
                   <BarChart data={platforms} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                     <XAxis
                       dataKey="platform"
@@ -152,8 +152,8 @@ const Dashboard = () => {
 
             <div className="border border-[#1F1F22] bg-[#0F0F11] rounded-md p-6">
               <h3 className="font-display font-bold mb-4">Conversion Mix</h3>
-              <div className="h-[280px]">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-[280px] min-h-[280px] min-w-[200px]">
+                <ResponsiveContainer width="100%" height="100%" minWidth={200} minHeight={240}>
                   <PieChart>
                     <Pie
                       data={platforms}

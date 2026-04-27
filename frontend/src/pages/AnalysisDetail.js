@@ -254,8 +254,8 @@ const AnalysisDetail = () => {
       {chartData.length >= 2 && (
         <section className="border border-[#1F1F22] bg-[#0F0F11] rounded-md p-6">
           <h3 className="font-display font-bold mb-4">Campaign Comparison</h3>
-          <div className="h-[320px]">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-[320px] min-h-[320px] min-w-[200px]">
+            <ResponsiveContainer width="100%" height="100%" minWidth={200} minHeight={280}>
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                 <CartesianGrid stroke="#1F1F22" vertical={false} />
                 <XAxis dataKey="name" stroke="#8B8B93" fontSize={11} tickLine={false} axisLine={false} />
