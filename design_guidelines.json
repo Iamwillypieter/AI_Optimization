@@ -1,0 +1,119 @@
+{
+  "theme": "dark",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "emotional_tone": "Professional, precise, technical, authoritative",
+  "typography": {
+    "headings": {
+      "family": "Cabinet Grotesk",
+      "weights": ["500", "700"],
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "family": "Satoshi",
+      "weights": ["400", "500"]
+    },
+    "data_mono": {
+      "family": "IBM Plex Mono",
+      "usage": "Used for all metrics, numbers, and data tables (CTR, CPC, CPA, ROAS)"
+    }
+  },
+  "colors": {
+    "background": {
+      "app": "#050505",
+      "surface": "#0F0F11",
+      "surface_hover": "#1A1A1D"
+    },
+    "border": {
+      "default": "#1F1F22",
+      "focus": "#3377FF",
+      "glass": "rgba(255, 255, 255, 0.08)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#8B8B93",
+      "disabled": "#4A4A52"
+    },
+    "brand_accent": {
+      "primary": "#3377FF",
+      "primary_hover": "#5588FF",
+      "ai_highlight": "#8855FF"
+    },
+    "status": {
+      "success": "#00C566",
+      "warning": "#FFCC00",
+      "critical": "#FF3B30"
+    },
+    "charts": [
+      "#3377FF",
+      "#8855FF",
+      "#00C566",
+      "#FF9900"
+    ]
+  },
+  "layout": {
+    "spacing_scale": "E1 Generous Spacing: use p-6 to p-12 for containers. Dashboard cards use p-6 with dense internal gaps (gap-4).",
+    "grid_system": "MODE B: THE 'CONTROL ROOM' GRID. strict hierarchy, grid-cols-1 md:grid-cols-3 lg:grid-cols-4. gap-6.",
+    "corners": "rounded-md (max 8px radius for a technical, precise feel. No large rounded-3xl cards.)"
+  },
+  "surfaces_and_micro_themes": [
+    {
+      "name": "Grid Borders",
+      "usage": "Dashboard data tables and KPI summary cards.",
+      "styles": "border-collapse style. border border-[#1F1F22] bg-[#0F0F11]. Flat solid colors, no generic glassmorphism for data to maintain high legibility."
+    },
+    {
+      "name": "The Tracing Beam",
+      "usage": "AI Analysis Generation Card and Primary Call-to-Actions.",
+      "styles": "Animated 1px border gradient (framer-motion or CSS mask) tracking around the container to signify 'AI Active'."
+    }
+  ],
+  "components": {
+    "forms": "Use Shadcn Form, Input, Select. Standardize on h-10, border-[#1F1F22], bg-[#050505], focus:ring-1 focus:ring-[#3377FF]. Left-align labels.",
+    "tables": "Shadcn Table. border-b border-[#1F1F22] on rows. Hover: bg-[#0F0F11]. Data cells left-aligned, metric cells right-aligned. Use IBM Plex Mono for numbers.",
+    "charts": "Shadcn Charts (Recharts). Hide standard Cartesian grids, use pure horizontal reference lines (stroke='#1F1F22'). Tooltips must be dark #0F0F11 with 1px border.",
+    "ai_analysis_section": "Distinct visual treatment. Use 'Retro-Futurism' micro-theme: deeper black background, subtle glowing border, typewriter effect for incoming AI text, Monospace headers for analysis sections.",
+    "buttons": "Primary: bg-[#F8F8F8] text-black hover:bg-[#E0E0E0] (Vercel style high-contrast). AI Action Button: bg-[#3377FF] text-white hover:bg-[#5588FF] with subtle drop-shadow-md glow."
+  },
+  "motion_and_interactions": {
+    "hover": "Subtle border color transitions (duration-200). Background lightens by 5%.",
+    "loaders": "Avoid generic spinners. Use ASCII loaders or a pulsing 1px line for AI analysis.",
+    "page_transitions": "Framer motion opacity 0 to 1, y: 10 to 0 on load. Staggered grid item entrances."
+  },
+  "accessibility": {
+    "contrast": "Text must meet 4.5:1 ratio. Muted text (#8B8B93) on bg (#050505) is 5.5:1 (Pass).",
+    "data_testid": "All interactive elements MUST include data-testid (e.g., data-testid='upload-csv-btn', data-testid='ai-analyze-btn')."
+  },
+  "media": {
+    "icons": {
+      "library": "Phosphor Icons (@phosphor-icons/react)",
+      "style": "Duotone or Regular weight, size 20px for UI, 24px for metrics."
+    },
+    "images": [
+      {
+        "category": "auth_background",
+        "url": "https://images.pexels.com/photos/29333569/pexels-photo-29333569.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Dynamic abstract image of blue light streaks in motion over a dark background. Used for Login/Register split screen background."
+      },
+      {
+        "category": "user_avatar_placeholder_1",
+        "url": "https://images.pexels.com/photos/262391/pexels-photo-262391.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Close-up portrait of a serious businessman against a dark background. Used for user profile mockups."
+      },
+      {
+        "category": "user_avatar_placeholder_2",
+        "url": "https://images.pexels.com/photos/32721690/pexels-photo-32721690.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "A close-up portrait of a man, indoor."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "NOTE: The codebase uses .js files, NOT .tsx files. Write all React components in .js/.jsx syntax.",
+    "Install required dependencies: yarn add @phosphor-icons/react framer-motion recharts clsx tailwind-merge lucide-react",
+    "Configure Tailwind with the exact color hex codes provided in the 'colors' section. Overwrite default gray palette to use the tinted #050505 / #0F0F11 values.",
+    "Implement the Dashboard using the 'Control Room' grid pattern. Cards should NOT have padding if they are simple metrics; wrap metric text in padding, but keep the card geometric.",
+    "The AI Analysis display should feel like a 'Terminal' output or highly structured markdown document. Use the 'data_mono' font for labels and metrics inside the AI text.",
+    "Do NOT use pure #000000. Do NOT use generic rounded-3xl buttons. Buttons should be rounded-md.",
+    "For the CSV upload zone, use a dashed 1px border (border-[#1F1F22]) that turns solid brand color (#3377FF) on drag over.",
+    "Ensure the PDF Export function formats the Dashboard container properly (consider a print-specific CSS block or library like jsPDF/html2canvas)."
+  ]
+}
